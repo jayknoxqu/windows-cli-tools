@@ -1,0 +1,31 @@
+tcping [命令参数] 服务器地址(IP/域名) [服务器端口]
+ 
+-t     : 连续 TCPing ，直到使用 Ctrl+C 键停止
+示例：tcping -t 1.1.1.1 80
+ 
+-n 5   : TCPing 5次后停止
+示例：tcping -n 5 1.1.1.1 80
+ 
+-i 5   : 每隔 5秒 TCPing 一次
+示例：tcping -i 5 1.1.1.1 80
+ 
+-w 0.5 : 设置超时时间为 0.5秒（1秒=1000毫秒），单位 秒
+示例：tcping -w 0.5 1.1.1.1 80
+ 
+-d     : 在每行返回信息中加入时间信息
+示例：tcping -d 1.1.1.1 80
+ 
+-s     : 当 TCPing 测试成功后（在超时时间以内返回 TCPing 延迟数据）自动停止 TCPing
+示例：tcping -s 1.1.1.1 80
+ 
+-4     : 优先 IPv4（如果一个域名有 IPv4 和 IPv6 解析，那么走 IPv4）
+示例：tcping -4 www.google.com 80
+ 
+-6     : 优先 IPv6（如果一个域名有 IPv4 和 IPv6 解析，那么走 IPv6）
+示例：tcping -6 www.google.com 80
+ 
+--file : TCPing 将逐行循环遍历文件内的 服务器IP/域名 信息（一行一个，支持端口，例如：1.1.1.1 443）
+示例：tcping --file D:\abc\1.txt
+ 
+-v : 显示版本号
+示例：tcping -v
